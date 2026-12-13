@@ -20,4 +20,19 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, Category = "Camera")
 	class UCameraComponent* Camera;
+	
+	//ruch
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	class UInputAction* MoveAction;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	class UInputAction* LookAction;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	class UInputAction* JumpAction;
+	
+	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+
+	void Move(const struct FInputActionValue& Value);
+	void Look(const struct FInputActionValue& Value);
 };
