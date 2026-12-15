@@ -31,8 +31,13 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "Input")
 	class UInputAction* JumpAction;
 	
+	UPROPERTY(EditDefaultsOnly, Category = "Input")
+	class UInputAction* RunAction;
+	
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 
 	void Move(const struct FInputActionValue& Value);
 	void Look(const struct FInputActionValue& Value);
+	void StartRun();
+	void StopRun();
 };
